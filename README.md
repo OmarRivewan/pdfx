@@ -51,3 +51,34 @@ _The AI assistant needs a provider API key: copy `.dev.vars.example` to `.dev.va
 ## License
 
 MIT
+
+
+## Configuration Reference
+
+```yaml
+repo:
+  # Server
+  port: 8080
+  context-path: /api
+
+  # Database
+  database:
+    url: jdbc:postgresql://localhost:5432/pdfx
+    username: admin
+    password: ${DB_PASSWORD}
+    pool:
+      max-size: 20
+      min-idle: 5
+
+  # Cache
+  cache:
+    provider: redis  # or caffeine
+    ttl-seconds: 300
+    max-entries: 10000
+
+  # Features
+  features:
+    multi-tenant: true
+    audit-log: true
+    api-docs: true
+```
